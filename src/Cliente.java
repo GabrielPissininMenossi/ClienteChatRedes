@@ -2,7 +2,6 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class Cliente {
 
@@ -28,9 +27,13 @@ public class Cliente {
                 {
                     String linha;
 
-                    while ((linha = entradaServidor.readLine()) != null)
-                        System.out.println(linha);
+                    do
+                    {
+                        linha = entradaServidor.readLine();
+                        if(linha != null)
+                            System.out.println(linha);
 
+                    } while(linha != null);
                 }
                 catch (Exception e) {
                     System.out.println("Conexão encerrada.");
@@ -42,14 +45,17 @@ public class Cliente {
                 {
                     String linha;
 
-                    while (!socket.isClosed() && (linha = teclado.readLine()) != null)
+                    while (!socket.isClosed())
                     {
-                        saidaServidor.println(linha);
+                        linha = teclado.readLine();
+                        if(linha != null)
+                        {
+                            saidaServidor.println(linha);
 
-                        if ("logout".equalsIgnoreCase(linha.trim()))
-                            socket.close();
+                            if ("logout".equalsIgnoreCase(linha.trim()))
+                                socket.close();
+                        }
                     }
-
                 }
                 catch (Exception e) {
                     System.out.println("Conexão encerrada.");
